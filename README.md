@@ -30,7 +30,7 @@ For the command-line view, run `python ra_reveal.py`. Press `c` for your stats, 
 
 ## How it works
 
-The paper walks through how the reader uses patterns from the game’s source code to find objects in memory, and how the command-line tool became the basis for the radar. Yunfei Hou, Xiangyu Li, Yue Dong, Jia Chen, and Evangelos Papalexakis wrote the paper, which was accepted for publication at **IEEE EDUNINE 2027**.
+The paper walks through how the reader uses patterns from the game’s source code to find objects in memory, and how the command-line tool became the basis for the radar. Yunfei Hou, Xiangyu Li, Yue Dong, Jia Chen, and Evangelos Papalexakis wrote the paper, which was accepted for publication at **2027 IEEE World Engineering Education Conference (EDUNINE 2027)**.
 
 [Read the arXiv preprint, *Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker*](https://arxiv.org/abs/2611.35774)
 
