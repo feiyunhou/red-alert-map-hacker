@@ -1,36 +1,41 @@
 # Red Alert Map Hacker
 
-A read-only radar for Red Alert Remastered on Windows. It shows vehicles, infantry, and buildings on a separate map, including objects hidden by the in-game shroud.
+> **Single-player only.** The radar works in Red Alert campaign missions and local skirmishes against the AI. Multiplayer matches are unsupported.
 
-**Single-player only.** Use it in campaign missions and skirmishes against the AI. Multiplayer matches are unsupported.
+This Windows tool opens a separate radar window that shows vehicles, infantry, and buildings, even under the in-game shroud. It reads the running game’s memory and leaves the game itself untouched.
 
-Red Alert Remastered is included in the Steam release. [Command & Conquer™ Remastered Collection on Steam](https://store.steampowered.com/app/1213210/)
+You’ll need **Red Alert Remastered**, which comes with [Command & Conquer™ Remastered Collection on Steam](https://store.steampowered.com/app/1213210/).
 
-## Files
+## Get started
 
-| File | Purpose |
-| --- | --- |
-| [`ra_radar.exe`](./ra_radar.exe) | Standalone Windows build of the graphical radar. It includes the Python runtime and Tkinter, so you can run it without installing Python. |
-| [`ra_radar.py`](./ra_radar.py) | Tkinter radar source. It draws the live map, groups counts by house, and provides a **Reset** button to clear the view and rescan the game. |
-| [`ra_reveal.py`](./ra_reveal.py) | Shared read-only game-state reader and command-line diagnostic tool. It reads the local `RedAlert.dll` session and reports house statistics and object positions. The radar imports this file. |
+1. [Download `ra_radar.exe`](./ra_radar.exe?raw=true). This is the standalone Windows app.
+2. Open Red Alert Remastered and start a campaign mission or an AI skirmish.
+3. Run `ra_radar.exe`. When you switch games, click **Reset** to clear the old map and scan the current session.
 
-## Run the radar
+## What’s in this repository?
 
-1. Start Red Alert Remastered and load a campaign mission or a single-player skirmish.
-2. Launch `ra_radar.exe`. When switching games, use **Reset** to clear the map and rediscover the current game.
+- **[`ra_radar.exe`](./ra_radar.exe)** is the ready-to-run radar. Python and Tkinter are bundled.
+- **[`ra_radar.py`](./ra_radar.py)** is the radar’s Python interface. It draws the live map, shows counts for each house, and handles **Reset**.
+- **[`ra_reveal.py`](./ra_reveal.py)** reads the local `RedAlert.dll` session. You can run it on its own to inspect player stats and object positions from the command line. The graphical radar uses the same reader.
 
-To run the Python version, keep both `.py` files in the same folder and use Python 3.10 or later on Windows. The graphical radar needs Tkinter. Anaconda Python works, and the scripts use the standard library.
+### Run from source
+
+Keep both Python files in the same folder. Use Python 3.10 or later on Windows with Tkinter installed. Anaconda Python works. Both scripts use the standard library.
 
 ```powershell
 python ra_radar.py
 ```
 
-For command-line diagnostics, run `python ra_reveal.py`. Enter `c` for the local player's stats, `a` for house stats, `u` for infantry, `t` for ground vehicles, `b` for buildings, or `q` to quit.
+For the command-line view, run `python ra_reveal.py`. Press `c` for your stats, `a` for house stats, `u` for infantry, `t` for ground vehicles, `b` for buildings, or `q` to quit.
 
-## Paper
+## How it works
 
-The paper explains how the reader locates game objects in memory using structural signatures derived from the source code. It also describes how the command-line diagnostic tool became the basis for an AI-assisted graphical radar. Yunfei Hou, Xiangyu Li, Yue Dong, Jia Chen, and Evangelos Papalexakis authored the paper, which was accepted for publication at the 2027 IEEE World Engineering Education Conference (EDUNINE). [*Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker* (arXiv preprint)](https://arxiv.org/abs/2611.35774)
+The paper walks through how the reader uses patterns from the game’s source code to find objects in memory, and how the command-line tool became the basis for the radar. Yunfei Hou, Xiangyu Li, Yue Dong, Jia Chen, and Evangelos Papalexakis wrote the paper, which was accepted for publication at **IEEE EDUNINE 2027**.
+
+[Read the arXiv preprint, *Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker*](https://arxiv.org/abs/2611.35774)
 
 ## Acknowledgments
 
-This project builds on the original Red Alert codebase released by Electronic Arts as part of the remastered collection. That source provided the game structure definitions used to interpret the data read from `RedAlert.dll`. [Electronic Arts’ Command & Conquer Remastered Collection source code](https://github.com/electronicarts/CnC_Remastered_Collection)
+The project builds on the original Red Alert codebase released by Electronic Arts. The game’s structure definitions helped us interpret the data in `RedAlert.dll`.
+
+[Electronic Arts’ Command & Conquer Remastered Collection source code](https://github.com/electronicarts/CnC_Remastered_Collection)
